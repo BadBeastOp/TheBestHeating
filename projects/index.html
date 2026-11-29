@@ -113,13 +113,37 @@ footer p{font-size:.92rem;margin-top:16px;max-width:320px}
 .chip:hover{border-color:var(--orange);transform:translateY(-1px)}
 .chip[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:var(--navy)}
 .count{font-size:.85rem;color:var(--muted);margin-bottom:28px}
-.masonry{column-count:3;column-gap:20px}
+/* Symmetrical 3-column project gallery */
+.masonry {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.card {
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+}
 .card{break-inside:avoid;margin-bottom:20px;position:relative;border-radius:var(--r);overflow:hidden;background:var(--navy);animation:pop .55s cubic-bezier(.2,.7,.2,1) both}
 .card[hidden]{display:none}
 @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 .card .open{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;position:relative;text-align:left;color:#fff}
-.card .ph{display:block;overflow:hidden}
-.card .ph.t{aspect-ratio:4/5}.card .ph.s{aspect-ratio:4/3}.card .ph.w{aspect-ratio:16/10}
+/* All project images have identical dimensions */
+.card .ph {
+    display: block;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.card .ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
 .card img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .card:hover img,.card .open:focus-visible img{transform:scale(1.06)}
 .card .cap{position:absolute;inset:auto 0 0;padding:60px 22px 20px;background:linear-gradient(to top,rgba(16,29,50,.95) 25%,rgba(16,29,50,0))}
@@ -174,7 +198,9 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
  .phero::before{background:linear-gradient(to top,var(--navy) 22%,rgba(16,29,50,.7))}
  .intro-text,.intro-imgs{grid-column:1/-1}
  .intro-imgs{height:380px;margin-top:20px}
- .masonry{column-count:2}
+ .masonry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
  .m-grid{grid-template-columns:1fr}
  .m-media{min-height:380px}
  .xp-grid{grid-template-columns:1fr 1fr}
@@ -193,8 +219,13 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
  .brand span{display:none}
  .phero{padding:110px 0 90px;min-height:auto}
  .cta-row .btn,.phero .btn{width:100%}
- .masonry{column-count:1}
- .card .ph.t,.card .ph.s,.card .ph.w{aspect-ratio:4/3}
+.masonry {
+    grid-template-columns: 1fr;
+}
+
+.card .ph {
+    height: 250px;
+}
  .card .more{max-height:140px;opacity:1}
  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 12px;padding:0 20px 8px;scrollbar-width:none}
  .filters::-webkit-scrollbar{display:none}
@@ -373,26 +404,161 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
    company's existing site. Titles/categories are illustrative only.
    ========================================================= */
 const BASE='https://media-api-prod.apigateway.co/files/v3/AG-KDWLCJQF84/Vibe/8d81a3d6-2728-426a-89f6-6e56c04a71d6/';
-const IMG={
- boiler:{src:BASE+'FileID-155436d3-6db9-4c67-97d6-6600c7515ad0/uploaded-1791394870334113175.jpg',alt:'Wall-mounted boiler with copper piping'},
- furnace:{src:BASE+'FileID-dcfdd2b1-a6ff-4a5b-b18f-dbc991ebceb1/uploaded-1791395038468432364.jpg',alt:'Furnace opened for service'},
- ac:{src:BASE+'FileID-cb43bf4a-b8ef-4858-a1b7-41c9d05b4698/uploaded-1791395038983534426.jpg',alt:'Heat Pump/Air Conditioning coil and cooling equipment'},
- maint:{src:BASE+'FileID-37b16cb6-56c1-4c00-932c-de36fc079cf4/uploaded-1791395040414792272.jpg',alt:'Furnace components and wiring during maintenance'},
- pipe:{src:BASE+'FileID-9c0e8a9c-df49-481b-b3d1-7b9f1a4003ee/uploaded-1791395039941140824.jpg',alt:'Heating pipe inspection and repair'},
- part:{src:BASE+'FileID-e965f4cf-17bf-41de-93db-48d24cf01a16/uploaded-1791395039463229910.jpg',alt:'Heating component repair'}
+
+/* =========================================
+   INDIVIDUAL PROJECT IMAGES
+   Upload each image into the images folder.
+   ========================================= */
+
+const IMG = {
+    project1: {
+        src: 'images/plumbing.jpeg',
+        alt: 'Plumbing system installation'
+    },
+
+    project2: {
+        src: 'images/residential.jpeg',
+        alt: 'Residential  work'
+    },
+
+    project3: {
+        src: 'images/comercialPlumbing.jpeg',
+        alt: 'Commercial plumbing solutions'
+    },
+
+    project4: {
+        src: 'images/heating.jpeg',
+        alt: 'Heating system installation'
+    },
+
+    project5: {
+        src: 'images/residentialHeating.jpeg',
+        alt: 'Residential heating solutions'
+    },
+
+    project6: {
+        src: 'images/heatingEqp.jpeg',
+        alt: 'Heating equipment upgrade'
+    },
+
+    project7: {
+        src: 'images/heatingPump.jpeg',
+        alt: 'Heat pump and air conditioning installation'
+    },
+
+
+    project9: {
+        src: 'images/hvac.jpeg',
+        alt: 'HVAC system maintenance'
+    },
+
 };
-const CATS={all:'All Projects',plumbing:'Plumbing',heating:'Heating',ac:'Heat Pump/Air Conditioning',hvac:'HVAC Maintenance',residential:'Residential',commercial:'Commercial'};
-const PROJECTS=[
- {id:1,title:'Plumbing System Installation',cats:['plumbing'],ratio:'t',sample:true,desc:'Sample entry for a plumbing system installation project.',images:[IMG.pipe,IMG.part,IMG.boiler]},
- {id:2,title:'Residential Plumbing Work',cats:['plumbing','residential'],ratio:'s',sample:true,desc:'Sample entry for residential plumbing work.',images:[IMG.part,IMG.pipe]},
- {id:3,title:'Commercial Plumbing Solutions',cats:['plumbing','commercial'],ratio:'w',sample:true,desc:'Sample entry for commercial plumbing work.',images:[IMG.pipe,IMG.maint]},
- {id:4,title:'Heating System Installation',cats:['heating'],ratio:'t',sample:true,desc:'Sample entry for a heating system installation, based on a boiler and copper-piping photo.',images:[IMG.boiler,IMG.pipe,IMG.furnace]},
- {id:5,title:'Residential Heating Solutions',cats:['heating','residential'],ratio:'s',sample:true,desc:'Sample entry for residential heating work.',images:[IMG.furnace,IMG.boiler]},
- {id:6,title:'Heating Equipment Upgrade',cats:['heating'],ratio:'w',sample:true,desc:'Sample entry for a heating equipment upgrade.',images:[IMG.part,IMG.furnace,IMG.boiler]},
- {id:7,title:'Heat Pump/Air Conditioning Installation',cats:['ac'],ratio:'s',sample:true,desc:'Sample entry for a heat pump/air conditioning installation.',images:[IMG.ac,IMG.maint]},
- {id:8,title:'Cooling System Setup',cats:['ac','commercial'],ratio:'w',sample:true,desc:'Sample entry for a cooling system setup.',images:[IMG.ac,IMG.part]},
- {id:9,title:'HVAC System Maintenance',cats:['hvac','residential'],ratio:'t',sample:true,desc:'Sample entry for HVAC system maintenance.',images:[IMG.maint,IMG.furnace,IMG.ac]},
- {id:10,title:'Commercial HVAC Equipment',cats:['hvac','commercial'],ratio:'s',sample:true,desc:'Sample entry for commercial HVAC equipment work.',images:[IMG.maint,IMG.ac]}
+
+
+/* =========================================
+   PROJECT CATEGORIES
+   ========================================= */
+
+const CATS = {
+    all: 'All Projects',
+    plumbing: 'Plumbing',
+    heating: 'Heating',
+    ac: 'Heat Pump/Air Conditioning',
+    hvac: 'HVAC Maintenance',
+    residential: 'Residential',
+    commercial: 'Commercial'
+};
+
+
+/* =========================================
+   10 INDIVIDUAL PROJECTS
+   Each project has its own image.
+   ========================================= */
+
+const PROJECTS = [
+
+    {
+        id: 1,
+        title: 'Plumbing System Installation',
+        cats: ['plumbing'],
+        ratio: 's',
+        sample: true,
+        desc: 'Plumbing system installation project.',
+        images: [IMG.project1]
+    },
+
+    {
+        id: 2,
+        title: 'Residential Plumbing Work',
+        cats: ['plumbing', 'residential'],
+        ratio: 's',
+        sample: true,
+        desc: 'Residential plumbing work.',
+        images: [IMG.project2]
+    },
+
+    {
+        id: 3,
+        title: 'Commercial Plumbing Solutions',
+        cats: ['plumbing', 'commercial'],
+        ratio: 's',
+        sample: true,
+        desc: 'Commercial plumbing solutions.',
+        images: [IMG.project3]
+    },
+
+    {
+        id: 4,
+        title: 'Heating System Installation',
+        cats: ['heating'],
+        ratio: 's',
+        sample: true,
+        desc: 'Heating system installation.',
+        images: [IMG.project4]
+    },
+
+    {
+        id: 5,
+        title: 'Residential Heating Solutions',
+        cats: ['heating', 'residential'],
+        ratio: 's',
+        sample: true,
+        desc: 'Residential heating solutions.',
+        images: [IMG.project5]
+    },
+
+    {
+        id: 6,
+        title: 'Heating Equipment Upgrade',
+        cats: ['heating'],
+        ratio: 's',
+        sample: true,
+        desc: 'Heating equipment upgrade.',
+        images: [IMG.project6]
+    },
+
+    {
+        id: 7,
+        title: 'Heat Pump/Air Conditioning Installation',
+        cats: ['ac'],
+        ratio: 's',
+        sample: true,
+        desc: 'Heat pump and air conditioning installation.',
+        images: [IMG.project7]
+    },
+
+
+    {
+        id: 9,
+        title: 'HVAC System Maintenance',
+        cats: ['hvac', 'residential'],
+        ratio: 's',
+        sample: true,
+        desc: 'HVAC system maintenance.',
+        images: [IMG.project9]
+    },
+
+
 ];
 const catLabel=p=>p.cats.map(c=>CATS[c]).join(' · ');
 
